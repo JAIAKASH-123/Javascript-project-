@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d6b5d">
+  <meta name="description" content="Wordbook is a responsive dictionary, vocabulary notebook and revision tool.">
+  <title>Wordbook — Dictionary & Vocabulary Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">W</span><div><strong>Wordbook</strong><small>Dictionary & vocabulary builder</small></div></div>
+    <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </header>
+
+  <main id="main" class="shell">
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="search" type="button">⌕ <span>Search</span></button>
+      <button class="tab" data-tab="book" type="button">▣ <span>Wordbook</span><span id="savedCount" class="count">0</span></button>
+      <button class="tab" data-tab="revise" type="button">↻ <span>Revise</span></button>
+      <button class="tab" data-tab="quiz" type="button">✓ <span>Quiz</span></button>
+    </nav>
+
+    <section id="searchPanel" class="panel">
+      <div class="hero">
+        <p class="eyebrow">BUILD YOUR VOCABULARY</p>
+        <h1>Find the right <em>word.</em></h1>
+        <p class="muted">Explore meanings, hear pronunciation and save words worth remembering.</p>
+      </div>
+      <div class="search-wrap">
+        <label class="sr-only" for="query">Search an English word</label>
+        <div class="search-control"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Search any English word…" autocomplete="off" spellcheck="false"><button id="clearSearch" type="button" aria-label="Clear search">×</button></div>
+        <ul id="suggestions" class="suggestions" role="listbox" aria-label="Word suggestions" hidden></ul>
+        <p class="hint">Press Enter to search · Use ↑ ↓ to choose a suggestion</p>
+      </div>
+      <div id="searchView" aria-live="polite">
+        <div class="feature-grid">
+          <article class="feature-card word-day"><div class="card-top"><span class="eyebrow">DAILY DISCOVERY</span><span class="spark">✦</span></div><h2 id="wordOfDay">Loading…</h2><p id="wordDayHint" class="muted">Your word of the day</p><button id="openWordDay" class="text-button" type="button">Explore word <span>→</span></button></article>
+          <article class="feature-card"><span class="eyebrow">YOUR ACTIVITY</span><div class="stat-number" id="recentCount">0</div><p class="muted">Recent searches</p><div id="recentWords" class="chip-list"><span class="muted">Your searches will appear here.</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="bookPanel" class="panel" hidden>
+      <div class="section-heading"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>My wordbook</h1><p class="muted">Keep useful words close and track what you learn.</p></div></div>
+      <div id="bookView"></div>
+    </section>
+
+    <section id="revisePanel" class="panel" hidden>
+      <div class="section-heading"><div><p class="eyebrow">SPACED REPETITION</p><h1>Revision time</h1><p class="muted">Review words when they are due to strengthen recall.</p></div></div>
+      <div id="reviseView"></div>
+    </section>
+
+    <section id="quizPanel" class="panel" hidden>
+      <div class="section-heading"><div><p class="eyebrow">TEST YOURSELF</p><h1>Vocabulary quiz</h1><p class="muted">Ten questions selected from your saved words.</p></div></div>
+      <div id="quizView"></div>
+    </section>
+  </main>
+
+  <footer><span>Wordbook</span><span>Learn a word. Keep it forever.</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
